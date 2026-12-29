@@ -14,7 +14,7 @@ const state = {
   focusMode: false,
   desmosCalc: null
 };
-
+// Test comment
 const $ = (id) => document.getElementById(id);
 
 function showToast(msg, type = 'info') {
@@ -291,7 +291,7 @@ function renderQuestion() {
   pdfCanvasWrap.innerHTML = '';
   pdfToggleLabel.textContent = `View Original PDF Page${q.pageNum ? ` (Page ${q.pageNum})` : ''}`;
 
-    if (state.pdfDoc && q.pageNum) {
+  if (state.pdfDoc && q.pageNum) {
     pdfToggleWrap.classList.remove('hidden');
     if (q.useCanvasOnly) {
       $('question-stem').textContent = 'Use the rendered PDF question below (equations & graphs preserved verbatim).';
@@ -302,7 +302,6 @@ function renderQuestion() {
   } else {
     pdfToggleWrap.classList.add('hidden');
   }
-
 
   if (shouldRenderMcq) {
     if (!hasChoices && isEnglish) {
