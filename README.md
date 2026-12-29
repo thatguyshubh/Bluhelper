@@ -1,6 +1,6 @@
 # Bluhelper
 
-Basically, you can upload the PDFs that you get from the Educators QB and then get a Bluebook-like interface to practice your questions.
+A utility to practice questions that have options given and the explanation on the same page. See sample q pdf for reference. Includes Desmos. 
 
 # Pictures
 <!-- Add screenshots of the synthetic demo deck here -->
