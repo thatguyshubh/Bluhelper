@@ -194,19 +194,30 @@ async function renderOriginalPdfPage(pageNum, containerEl, redactAnswers = true)
       let cropTopY = 0;
       let redactBottomY = canvas.height;
 
+      let seenQuestion = false;
       for (const item of textContent.items) {
-        const s = item.str || '';
+        const s = (item.str || '').trim();
         const yPdf = item.transform ? item.transform[5] : null;
-        if (yPdf === null) continue;
+        if (yPdf === null || !s) continue;
         const yPx = Math.floor((pageH - yPdf) * scale);
 
-        if (/^Question$/i.test(s.trim()) && cropTopY === 0) {
+        // Crop out "Question ID / Assessment" header table
+        if (/^Question$/i.test(s) && !seenQuestion) {
+          seenQuestion = true;
           cropTopY = Math.max(0, yPx - 28);
+          continue;
         }
-        if (redactAnswers && /Correct\s*Answer\s*:|^Rationale$/i.test(s.trim())) {
-          redactBottomY = Math.min(redactBottomY, Math.max(cropTopY + 120, yPx - 20));
+
+        // Redact starting at "Correct Answer:", split "Correct Answer", OR "Rationale"
+        if (
+          redactAnswers &&
+          yPx > cropTopY + 80 &&
+          /(?:Correct\s*Answer|^Correct$|^Rationale$)/i.test(s)
+        ) {
+          redactBottomY = Math.min(redactBottomY, Math.max(cropTopY + 120, yPx - 28));
         }
       }
+
 
       const finalH = Math.max(120, redactBottomY - cropTopY);
       const out = document.createElement('canvas');
