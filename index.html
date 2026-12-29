@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluhelper 2.0 — Dark Mode SAT Practice</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#0d0f12',
+            bgCard: '#14171c',
+            borderSubtle: '#232830',
+            accentGreen: '#16a34a',
+            accentGreenLight: '#22c55e'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Tesseract.js (Client-Side OCR for image-based questions/equations) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Desmos Graphing Calculator API -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- VIEW 1: LANDING / IMPORT SCREEN -->
+  <div id="view-landing" class="min-h-screen flex flex-col">
+    <header class="border-b border-borderSubtle bg-bgCard/90 backdrop-blur sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-accentGreen/20 border border-accentGreen/50 text-accentGreenLight flex items-center justify-center font-extrabold text-lg">
+            B
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Bluhelper <span class="text-accentGreenLight">2.0</span></h1>
+            <p class="text-[11px] text-slate-400">Dark-Mode SAT Practice Adapter &bull; 100% Local Processing</p>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          Client-Side &bull; Private
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Practice SAT questions with <span class="text-accentGreenLight">diagram extraction</span> &amp; Desmos.
+        </h2>
+        <p class="mt-3 text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed">
+          Launch the built-in 6-question synthetic sample deck or drop in a Question Bank PDF. Diagrams are cropped directly from the PDF page canvas using text-coordinate bounds, and choices A–D are parsed with strict lookaheads.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Synthetic Sample Deck -->
+        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                Synthetic Demo
+              </span>
+              <span class="text-xs font-mono text-slate-400">6 Questions</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Start 6-Question Synthetic Sample</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              100% original synthetic deck featuring zero copyrighted exam material:
+            </p>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentGreenLight"></span> 2 SVG Diagram MCQs (Right Triangle &amp; Coordinate Plane Slope)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentGreenLight"></span> 1 HTML Data Table MCQ (Median)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentGreenLight"></span> 1 Reading &amp; Writing Central Idea MCQ</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accentGreenLight"></span> 2 Numeric Response (SPR) Items</li>
+            </ul>
+          </div>
+          <button id="btn-start-sample" type="button" class="mt-6 w-full py-3 px-4 rounded-xl bg-accentGreen hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50">
+            <span>Start 6-Question Synthetic Sample</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Card 2: PDF Import Dropzone -->
+        <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold border border-blue-500/30">
+                PDF.js Canvas Cropper
+              </span>
+              <span class="text-xs font-mono text-slate-400">Local Only</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Import PDF</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Extracts questions, keeps choices A–D strictly separated, and crops actual embedded diagrams between the stem and answer choices at 2.0× scale.
+            </p>
+
+            <div id="pdf-dropzone" class="mt-4 border-2 border-dashed border-borderSubtle hover:border-accentGreenLight hover:bg-emerald-500/5 rounded-xl p-6 text-center cursor-pointer transition-all">
+              <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" class="hidden" />
+              <div class="w-11 h-11 rounded-full bg-bgBase border border-borderSubtle text-accentGreenLight mx-auto flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-200">Drop a PDF here or <span class="text-accentGreenLight underline">browse files</span></p>
+              <p class="text-[11px] text-slate-500 mt-1">Supports synthetic or Question Bank PDF exports</p>
+            </div>
+
+            <div id="import-progress-wrap" class="hidden mt-4">
+              <div class="flex justify-between text-xs text-slate-300 mb-1">
+                <span id="import-progress-label">Parsing PDF...</span>
+                <span id="import-progress-pct" class="font-mono">0%</span>
+              </div>
+              <div class="w-full h-2 bg-bgBase rounded-full overflow-hidden border border-borderSubtle">
+                <div id="import-progress-bar" class="h-full bg-accentGreenLight transition-all duration-150" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="import-error-alert" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- VIEW 2: DARK-MODE PRACTICE INTERFACE -->
+  <div id="view-practice" class="hidden min-h-screen flex flex-col">
+    <header class="bg-bgCard border-b border-borderSubtle h-14 px-3 sm:px-5 flex items-center justify-between gap-2 sticky top-0 z-40">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="btn-home" type="button" class="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="hidden sm:inline">Back</span>
+        </button>
+
+        <div class="h-4 w-px bg-borderSubtle hidden sm:block"></div>
+
+        <span id="nav-section-pill" class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle text-xs font-semibold text-slate-200 truncate max-w-[140px] sm:max-w-[210px]">
+          Geometry
+        </span>
+
+        <div class="hidden md:flex items-center gap-2">
+          <span id="nav-progress-text" class="text-xs font-mono text-slate-400">1 / 6</span>
+          <div class="w-20 h-1.5 bg-bgBase rounded-full overflow-hidden">
+            <div id="nav-progress-bar" class="h-full bg-accentGreenLight transition-all duration-300" style="width: 16%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1.5 bg-bgBase border border-borderSubtle rounded-lg px-2.5 py-1 text-xs font-mono text-slate-200">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">00:00</span>
+          <button id="btn-toggle-timer" type="button" class="text-[10px] text-slate-400 hover:text-white ml-1 underline">Hide</button>
+        </div>
+
+        <button id="btn-mark-review" type="button" class="px-2.5 py-1.5 rounded-lg border border-borderSubtle bg-bgBase hover:bg-white/5 text-xs font-medium text-slate-300 flex items-center gap-1.5 transition-colors" title="Mark for Review">
+          <svg id="mark-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span class="hidden lg:inline">Mark</span>
+        </button>
+
+        <button id="btn-desmos" type="button" class="px-2.5 py-1.5 rounded-lg border border-borderSubtle bg-bgBase hover:border-emerald-500/50 hover:text-emerald-300 text-xs font-medium text-slate-300 flex items-center gap-1.5 transition-colors" title="Desmos Graphing Calculator">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">Desmos</span>
+        </button>
+
+        <button id="btn-reference" type="button" class="px-2.5 py-1.5 rounded-lg border border-borderSubtle bg-bgBase hover:bg-white/5 text-xs font-medium text-slate-300 flex items-center gap-1.5 transition-colors" title="Math Reference Sheet">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+          <span class="hidden lg:inline">Reference</span>
+        </button>
+
+        <button id="btn-questions-drawer" type="button" class="px-2.5 py-1.5 rounded-lg border border-borderSubtle bg-bgBase hover:bg-white/5 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg>
+          <span class="hidden md:inline">Questions</span>
+        </button>
+
+        <button id="btn-focus" type="button" class="px-2.5 py-1.5 rounded-lg border border-borderSubtle bg-bgBase hover:bg-white/5 text-xs font-medium text-slate-300 hidden sm:flex items-center gap-1.5 transition-colors" title="Toggle Focus Mode">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+          <span class="hidden xl:inline">Focus</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <div id="practice-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <div id="left-main-col" class="lg:col-span-8 space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="badge-difficulty" class="px-2.5 py-0.5 rounded-full text-xs font-bold border">Medium</span>
+              <span id="badge-assessment" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bgCard border border-borderSubtle text-slate-200">Synthetic</span>
+              <span id="badge-domain" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bgCard border border-borderSubtle text-slate-200">Geometry</span>
+            </div>
+            <div id="badge-skill" class="text-xs text-slate-400">Right Triangles &amp; Pythagorean Theorem</div>
+          </div>
+
+          <div class="bg-bgCard border border-borderSubtle rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div id="question-stem" class="text-[15px] sm:text-base text-slate-100 leading-relaxed flex-1"></div>
+            </div>
+            <div id="question-visual" class="hidden pt-2 flex justify-center"></div>
+            <div id="pdf-page-toggle-wrap" class="hidden pt-2 border-t border-borderSubtle/70">
+              <button id="btn-toggle-pdf-page" type="button" class="px-3 py-1.5 rounded-lg bg-bgBase hover:bg-white/5 border border-borderSubtle text-xs font-semibold text-emerald-400 flex items-center gap-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span id="pdf-page-toggle-label">View Original PDF Page</span>
+              </button>
+              <div id="pdf-page-canvas-wrap" class="hidden mt-3 flex flex-col items-center overflow-auto rounded-lg border border-borderSubtle bg-white p-2"></div>
+            </div>
+          </div>
+
+          <div id="answer-area" class="space-y-3"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="action-btn" type="button" class="px-5 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 transition-all duration-300 border border-borderSubtle bg-bgCard hover:bg-white/5 text-slate-300">
+              <span>Skip &rarr;</span>
+            </button>
+            <button id="next-after-submit-btn" type="button" class="hidden px-5 py-2.5 rounded-lg font-bold text-sm bg-accentGreen hover:bg-emerald-500 text-white transition-colors">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+
+        <aside id="right-sidebar" class="lg:col-span-4 space-y-4">
+          <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">Question Info</div>
+            <dl class="space-y-2.5 text-xs">
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">Program</dt><dd id="info-program" class="font-semibold text-white text-right">Synthetic</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">Category</dt><dd id="info-category" class="font-semibold text-white text-right">Geometry &amp; Trigonometry</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">Skill</dt><dd id="info-skill" class="font-semibold text-white text-right">Right triangles</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">Difficulty</dt><dd id="info-difficulty" class="font-semibold text-white text-right">Medium</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">ID</dt><dd id="info-id" class="font-mono text-slate-300 text-right">SYN-001</dd></div>
+            </dl>
+            <div class="mt-3 pt-3 border-t border-borderSubtle text-[11px] text-slate-400 leading-relaxed">
+              <span class="font-semibold text-slate-300">Source:</span> <span id="info-source">Bluhelper 2.0 original synthetic question.</span>
+            </div>
+          </div>
+
+          <div class="bg-bgCard border border-borderSubtle rounded-xl p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">Session Stats</div>
+            <dl class="space-y-2.5 text-xs">
+              <div class="flex justify-between"><dt class="text-slate-400">Position</dt><dd id="stat-position" class="font-bold font-mono text-white">1 / 6</dd></div>
+              <div class="flex justify-between"><dt class="text-slate-400">Correct</dt><dd id="stat-correct" class="font-bold font-mono text-accentGreenLight">0</dd></div>
+              <div class="flex justify-between"><dt class="text-slate-400">Accuracy</dt><dd id="stat-accuracy" class="font-bold font-mono text-amber-400">0%</dd></div>
+            </dl>
+            <div class="mt-3 w-full h-1.5 bg-bgBase rounded-full overflow-hidden border border-borderSubtle/60">
+              <div id="stat-accuracy-bar" class="h-full bg-accentGreenLight transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="btn-prev" type="button" class="py-2.5 px-4 rounded-lg bg-bgCard border border-borderSubtle hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 transition-colors">
+              &larr; Prev
+            </button>
+            <button id="btn-next" type="button" class="py-2.5 px-4 rounded-lg bg-accentGreen hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-white transition-colors">
+              Next &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- FLOATING MODAL: DRAGGABLE DESMOS GRAPHING CALCULATOR -->
+  <div id="modal-desmos" class="hidden floating-modal bg-bgCard border border-borderSubtle rounded-2xl w-[92vw] sm:w-[460px] overflow-hidden" style="top: 72px; right: 24px;">
+    <div id="desmos-drag-handle" class="drag-handle bg-[#0a0c0f] border-b border-borderSubtle px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-accentGreenLight"></span>
+        <span class="text-xs font-bold text-white tracking-wide">Desmos Graphing Calculator</span>
+      </div>
+      <button id="btn-close-desmos" type="button" class="text-slate-400 hover:text-white text-lg font-bold leading-none">&times;</button>
+    </div>
+    <div id="desmos-container" class="w-full h-[380px] bg-white"></div>
+  </div>
+
+  <!-- MODAL: MATH REFERENCE SHEET -->
+  <div id="modal-reference" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-borderSubtle flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">SAT Math Reference Sheet</h3>
+        <button id="btn-close-ref" type="button" class="text-slate-400 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-200">
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Circle</div>
+          <div>A = &pi;r&sup2;</div>
+          <div class="text-slate-400">C = 2&pi;r</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Rectangle</div>
+          <div>A = lw</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Triangle</div>
+          <div>A = &frac12;bh</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Pythagorean</div>
+          <div>a&sup2; + b&sup2; = c&sup2;</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">30°-60°-90°</div>
+          <div>x : x&radic;3 : 2x</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">45°-45°-90°</div>
+          <div>s : s : s&radic;2</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Cylinder</div>
+          <div>V = &pi;r&sup2;h</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Sphere</div>
+          <div>V = &frac43;&pi;r&sup3;</div>
+        </div>
+        <div class="p-3 rounded-xl bg-bgBase border border-borderSubtle text-center">
+          <div class="font-bold text-accentGreenLight mb-1">Cone</div>
+          <div>V = &frac13;&pi;r&sup2;h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER: QUESTIONS NAVIGATOR -->
+  <div id="modal-questions" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderSubtle rounded-2xl max-w-md w-full overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-borderSubtle flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Questions Navigator</h3>
+        <button id="btn-close-questions" type="button" class="text-slate-400 hover:text-white text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="p-5">
+        <div id="questions-grid" class="grid grid-cols-6 gap-2.5 max-h-64 overflow-y-auto"></div>
+        <div class="mt-4 pt-3 border-t border-borderSubtle flex flex-wrap gap-3 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Correct</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-red-500"></span> Incorrect</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span> Marked</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-borderSubtle bg-bgBase"></span> Unanswered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sample-data.js"></script>
+  <script src="pdf-parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
